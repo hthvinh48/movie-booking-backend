@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: movie-booking
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/movie_booking}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:123456}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+app:
+    jwt:
+      secret: ${JWT_SECRET:ZGV2LW9ubHktc2VjcmV0LWtlYS1jaGFuZ2UtbWUtaW4tcHJvZC0xMjM0NTY=}
+      access-expiration-ms: 900000        # 15 phút
+      refresh-expiration-ms: 604800000    # 7 ngày
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
