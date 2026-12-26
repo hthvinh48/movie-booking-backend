@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @AutoConfigureMockMvc
 class AuthControllerIT extends AbstractIntegrationTest {
-
+    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
 
@@ -28,7 +28,7 @@ class AuthControllerIT extends AbstractIntegrationTest {
     void authFlow_registerLoginMeRefreshLogout_success() throws Exception {
         String email = "it-user@example.com";
         String password = "Password123!";
-
+    
         // 1. Register -> 201
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
