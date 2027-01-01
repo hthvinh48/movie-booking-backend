@@ -1,10 +1,9 @@
 package com.eddieh.moviebooking;
 
+import com.eddieh.moviebooking.support.AbstractIntegrationTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class MovieBookingApplicationTests {
+class MovieBookingApplicationTests extends AbstractIntegrationTest {
 
     @Test
     void contextLoads() {
